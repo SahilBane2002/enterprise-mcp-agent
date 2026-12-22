@@ -11,6 +11,7 @@ from decimal import Decimal
 import pytest
 from fastmcp import Client
 from fastmcp.exceptions import ToolError
+import psycopg
 
 pytestmark = pytest.mark.anyio
 
@@ -124,3 +125,29 @@ async def test_anchor_order_was_delivered_on_time(orders_server, ground_truth):
 async def test_shipment_status_for_unknown_order_is_a_clear_error(orders_server):
     with pytest.raises(ToolError, match="Order 99999 not found"):
         await call(orders_server, "get_shipment_status", order_id=99999)
+
+async def test_unshipped_order_reports_not_shipped(orders_server, database_url):
+    with psycopg.connect(database_url) as conn:
+        order_id = conn.execute(
+            "SELECT order_id FROM orders WHERE status = 'cancelled' ORDER BY order_id LIMIT 1"
+        ).fetchone()[0]
+    status = await call(orders_server, "get_shipment_status", order_id=order_id)
+    # assert the state is "not_shipped"
+    assert status["state"] == "not_shipped", status
+    # assert order_status is "cancelled"
+    assert status["order_status"] == "cancelled", status
+
+async def test_ordinary_deliveries_are_never_reported_late(orders_server, ground_truth, database_url):
+    """Hard negatives: delivered orders with no planted anomaly must come back on time."""
+    planted = [a["order_id"] for a in ground_truth["anomalies"]]
+    with psycopg.connect(database_url) as conn:
+        rows = conn.execute(
+            """SELECT order_id FROM orders
+               WHERE status = 'delivered' AND deleted_at IS NULL AND NOT (order_id = ANY(%s))
+               ORDER BY order_id LIMIT 25""",
+            (planted,),
+        ).fetchall()
+    for (order_id,) in rows:
+        status = await call(orders_server, "get_shipment_status", order_id=order_id)
+        # TODO: assert the state is "delivered_on_time", with order_id as the failure message
+        assert status["state"] == "delivered_on_time", f"Order {order_id}: expected delivered_on_time, got {status['state']}"

@@ -1,0 +1,130 @@
+{
+  "seed": 42,
+  "reference_now": "2026-12-01T12:00:00+00:00",
+  "anchor": {
+    "customer_id": 8812,
+    "order_id": 4417
+  },
+  "anomalies": [
+    {
+      "type": "double_charge",
+      "order_id": 4417,
+      "customer_id": 8812,
+      "amount_charged_twice": "735.52",
+      "duplicate_payment_id": 6319,
+      "resolved": false
+    },
+    {
+      "type": "double_charge",
+      "order_id": 6193,
+      "customer_id": 9420,
+      "amount_charged_twice": "990.65",
+      "duplicate_payment_id": 6320,
+      "resolved": true
+    },
+    {
+      "type": "double_charge",
+      "order_id": 5919,
+      "customer_id": 8362,
+      "amount_charged_twice": "741.20",
+      "duplicate_payment_id": 6321,
+      "resolved": true
+    },
+    {
+      "type": "double_charge",
+      "order_id": 4091,
+      "customer_id": 8330,
+      "amount_charged_twice": "555.60",
+      "duplicate_payment_id": 6322,
+      "resolved": false
+    },
+    {
+      "type": "double_charge",
+      "order_id": 1640,
+      "customer_id": 8480,
+      "amount_charged_twice": "534.26",
+      "duplicate_payment_id": 6323,
+      "resolved": false
+    },
+    {
+      "type": "double_charge",
+      "order_id": 2736,
+      "customer_id": 8442,
+      "amount_charged_twice": "505.75",
+      "duplicate_payment_id": 6324,
+      "resolved": false
+    },
+    {
+      "type": "late_delivery",
+      "order_id": 5594,
+      "customer_id": 7007,
+      "promised_by": "2026-09-02",
+      "days_late": 5
+    },
+    {
+      "type": "late_delivery",
+      "order_id": 2633,
+      "customer_id": 7009,
+      "promised_by": "2026-11-11",
+      "days_late": 6
+    },
+    {
+      "type": "late_delivery",
+      "order_id": 5273,
+      "customer_id": 9240,
+      "promised_by": "2026-10-28",
+      "days_late": 3
+    },
+    {
+      "type": "late_delivery",
+      "order_id": 5400,
+      "customer_id": 8405,
+      "promised_by": "2026-01-25",
+      "days_late": 5
+    },
+    {
+      "type": "late_delivery",
+      "order_id": 4063,
+      "customer_id": 7781,
+      "promised_by": "2026-08-26",
+      "days_late": 3
+    },
+    {
+      "type": "late_delivery",
+      "order_id": 6629,
+      "customer_id": 9382,
+      "promised_by": "2026-02-23",
+      "days_late": 3
+    },
+    {
+      "type": "stuck_in_transit",
+      "order_id": 3472,
+      "customer_id": 7160,
+      "promised_by": "2026-11-25"
+    },
+    {
+      "type": "stuck_in_transit",
+      "order_id": 2346,
+      "customer_id": 8250,
+      "promised_by": "2026-11-25"
+    },
+    {
+      "type": "duplicate_refund",
+      "order_id": 3983,
+      "customer_id": 9012,
+      "amount_refunded_twice": "830.23"
+    },
+    {
+      "type": "duplicate_refund",
+      "order_id": 2336,
+      "customer_id": 8346,
+      "amount_refunded_twice": "500.43"
+    },
+    {
+      "type": "duplicate_refund",
+      "order_id": 5761,
+      "customer_id": 8007,
+      "amount_refunded_twice": "1010.41"
+    }
+  ]
+}

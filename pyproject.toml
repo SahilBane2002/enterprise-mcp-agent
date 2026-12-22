@@ -1,0 +1,26 @@
+[project]
+name = "enterprise-mcp-agent"
+version = "0.1.0"
+description = "A forward-deployed AI assistant for a mock retailer: MCP servers with role-based access, audit logging and human-approved writes."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "fastmcp>=4.2,<5",
+    "psycopg[binary]>=3.3,<4",
+    "python-dotenv>=1.2,<2",
+    "faker>=40,<41",  # pinned major: the seed data, and its answer key, depend on Faker's output
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = []  # this repo is scripts and servers, not an importable package

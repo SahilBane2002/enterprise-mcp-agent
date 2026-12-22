@@ -1,0 +1,21 @@
+# Local development stack. Week 1: Postgres only.
+# Week 2 adds the tickets and policy-docs servers; week 3 adds Keycloak.
+services:
+  postgres:
+    image: pgvector/pgvector:pg16   # Postgres 16 with pgvector, used by the policy-docs server in week 2
+    environment:
+      POSTGRES_USER: halden
+      POSTGRES_PASSWORD: halden_dev
+      POSTGRES_DB: halden
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U halden -d halden"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:

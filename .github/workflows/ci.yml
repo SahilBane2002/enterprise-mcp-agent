@@ -1,0 +1,37 @@
+name: CI
+
+# Free on public repositories: standard GitHub-hosted runners, no model calls.
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: halden
+          POSTGRES_PASSWORD: halden_dev
+          POSTGRES_DB: halden
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U halden -d halden"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://halden:halden_dev@localhost:5432/halden
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: python db/seed.py
+      - name: Ground truth must match the committed copy
+        run: git diff --exit-code data/ground_truth/anomalies.json
+      - run: python -m pytest -q

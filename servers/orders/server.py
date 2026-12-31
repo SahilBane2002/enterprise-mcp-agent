@@ -204,7 +204,9 @@ def get_shipment_status(order_id: int) -> dict:
     })
 @mcp.tool(annotations=READ_ONLY)
 def describe_schema() -> dict:
-    """List the database's tables and columns, with types. Useful before writing SQL in later weeks."""
+    """List the database's tables and columns, with types. Returns no records.
+
+    Use this only to understand how Halden's data is organized."""
     rows = _query(
         """SELECT table_name, column_name, data_type, is_nullable
            FROM information_schema.columns

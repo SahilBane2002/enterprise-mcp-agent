@@ -2,7 +2,7 @@
 
 A forward-deployed AI assistant for a fictional retailer, built the way an enterprise would let one near production data: MCP servers per system, authorization enforced server-side, every action audited, and no write without human approval.
 
-> **Status:** Week 1 of 4. The orders database and its MCP server are working and tested. Tickets, policy search, security and the UI are on the roadmap below.
+> **Status:** Week 1 of 4. The orders database, its MCP server and a working agent are built and tested. Tickets, policy search, security and the UI are on the roadmap below.
 
 ## The engagement
 
@@ -32,6 +32,33 @@ make test                      # 10 tests, in-memory MCP client against the real
 make inspect                   # browse and call the tools in MCP Inspector (needs Node.js)
 ```
 
+## Try the agent
+
+The agent speaks the OpenAI-compatible API, so any compatible provider works. For a free option, get a Gemini key at [Google AI Studio](https://aistudio.google.com/apikey) and add to `.env`:
+
+```bash
+LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/
+LLM_API_KEY=your-key
+LLM_MODEL=gemini-3.5-flash
+```
+
+Then ask it something:
+
+```bash
+python agent/run.py "Was customer 8812 charged twice for any order?"
+```
+
+```
+→ get_customer({'customer_id': 8812})
+→ get_payments({'order_id': 4417})
+→ get_payments({'order_id': 2950})
+  ... one call per order, in parallel ...
+[answered after 3 model calls]
+
+Yes, customer 8812 was charged twice for order #4417: two captures of $735.52,
+52 seconds apart (payments 3588 and 6319).
+```
+
 ## What works today
 
 **orders-db MCP server** (`servers/orders/server.py`), built with FastMCP 4. Every tool is annotated read-only, and every query runs in a read-only transaction.
@@ -42,6 +69,7 @@ make inspect                   # browse and call the tools in MCP Inspector (nee
 | `get_order(order_id)` | Status, line items, shipment, and a count of charges by status |
 | `get_payments(order_id)` | Every charge and refund with amounts, plus totals captured, refunded and net |
 | `describe_schema()` | Tables and columns with types |
+| `get_shipment_status(order_id)` | Shipment state (on time, late, in transit, not shipped) and days late, against a configurable as-of date |
 
 Runs over stdio (`make server`) or streamable HTTP (`make server-http`).
 
@@ -60,7 +88,7 @@ The seed is deterministic, so the answer key can never drift from the data. CI r
 
 - [x] Orders database, deterministic seed and ground truth
 - [x] orders-db MCP server with curated read-only tools, tested over stdio and HTTP
-- [ ] Agent connected to the orders server (week 1)
+- [x] Agent connected to the orders server (week 1)
 - [ ] Tickets server on the GitHub Issues API (week 2)
 - [ ] Policy-docs server: hybrid search, reranking, citations (week 2)
 - [ ] 50-question task eval: curated tools vs. raw SQL (week 2)

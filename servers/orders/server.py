@@ -230,4 +230,4 @@ if __name__ == "__main__":
     if transport == "http":
         mcp.run(transport="http", host="0.0.0.0", port=int(os.environ.get("PORT", "8001")))
     else:
-        mcp.run()
+        mcp.run(show_banner=False)
